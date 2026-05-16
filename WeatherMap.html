@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather Risk Map</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <h2>Weather Risk Map</h2>
+  <div id="map" style="height: 500px;"></div>
+
+  <script>
+    // Load weather.json
+    fetch("weather.json")
+      .then(response => response.json())
+      .then(data => {
+        var map = L.map('map').setView([data.lat, data.lon], 10);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18
+        }).addTo(map);
+
+        let color = "green";
+        if (data.risk === "High") color = "red";
+        else if (data.risk === "Medium") color = "orange";
+
+        L.circle([data.lat, data.lon], {
+          color: color,
+          fillColor: color,
+          fillOpacity: 0.5,
+          radius: 5000
+        }).addTo(map)
+          .bindPopup("<b>" + data.city + "</b><br>Risk: " + data.risk + "<br>Temp: " + data.temp + "°C");
+      });
+  </script>
+</body>
+</html>

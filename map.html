@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather Risk Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <div id="map" style="height: 600px;"></div>
+  <script>
+    var map = L.map('map').setView([13.0878, 80.2785], 10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
+    }).addTo(map);
+    L.circle([13.0878, 80.2785], {
+      color: 'orange',
+      fillColor: 'orange',
+      fillOpacity: 0.5,
+      radius: 5000
+    }).addTo(map).bindPopup('City: Chennai<br>Temperature: 29.31 °C<br>Humidity: 66.0 %<br>Wind: 4.19 m/s<br>Condition: overcast clouds<br>Risk Level: Medium');
+  </script>
+</body>
+</html>
